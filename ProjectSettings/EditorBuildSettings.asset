@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1045 &1
+EditorBuildSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Scenes:
+  - enabled: 0
+    path: 
+    guid: 00000000000000000000000000000000
+  - enabled: 0
+    path: Assets/_CompletedAssets/Scenes/Complete-Game.unity
+    guid: 874e24e631d7345b0a29cc297bedb405
+  - enabled: 1
+    path: Assets/_CompletedAssets/Scenes/Trauma-Expansion.unity
+    guid: ffd5ea99b6632bf45927826e40c6c3bd
+  m_configObjects: {}
