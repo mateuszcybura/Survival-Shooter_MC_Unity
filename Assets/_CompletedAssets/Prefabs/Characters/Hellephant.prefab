@@ -9799,6 +9799,8 @@ MonoBehaviour:
   sinkSpeed: 2.5
   scoreValue: 50
   deathClip: {fileID: 8300000, guid: 8c615fd0429f34edf85539d70279360d, type: 3}
+  enemyHurtSound: event:/SFX/Enemies/Hellephant/sfx_enm_hellephant_hurt
+  enemyDeathSound: event:/SFX/Enemies/Hellephant/sfx_enm_hellephant_death
 --- !u!114 &11415352
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9813,6 +9815,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   timeBetweenAttacks: 0.5
   attackDamage: 30
+  enemyAttackSound: 
 --- !u!1 &184534
 GameObject:
   m_ObjectHideFlags: 0

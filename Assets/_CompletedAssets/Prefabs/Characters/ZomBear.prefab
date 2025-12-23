@@ -159,6 +159,8 @@ MonoBehaviour:
   sinkSpeed: 2.5
   scoreValue: 10
   deathClip: {fileID: 8300000, guid: 62366b8d2c37a49dca550841c741317f, type: 3}
+  enemyHurtSound: event:/SFX/Enemies/ZomBear/sfx_enm_zombear_hurt
+  enemyDeathSound: event:/SFX/Enemies/ZomBear/sfx_enm_zombear_death
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -100,7 +100,7 @@ ModelImporter:
       name: Move
       takeName: Take 001
       firstFrame: 0
-      lastFrame: 25
+      lastFrame: 94
       wrapMode: 0
       orientationOffsetY: 0
       level: 0
@@ -120,9 +120,9 @@ ModelImporter:
       bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000
       curves: []
       events:
-      - time: 0
+      - time: 0.16132368
         functionName: PlaySound
-        data: event:/Monsters/Hellephant/msr_Hellephant_Footsteps
+        data: event:/SFX/Enemies/Hellephant/sfx_enm_hellephant_fs
         objectReferenceParameter: {instanceID: 0}
         floatParameter: 0
         intParameter: 0
@@ -279,6 +279,13 @@ ModelImporter:
       bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000
       curves: []
       events:
+      - time: 0.0142657105
+        functionName: NewEvent
+        data: event:/SFX/Enemies/Hellephant/sfx_enm_hellephant_death
+        objectReferenceParameter: {instanceID: 0}
+        floatParameter: 0
+        intParameter: 0
+        messageOptions: 0
       - time: 0.37848607
         functionName: StartSinking
         data: 

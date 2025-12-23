@@ -149,14 +149,14 @@ ModelImporter:
       events:
       - time: 0.4127764
         functionName: PlaySound
-        data: event:/Monsters/ZomBear/msr_ZomBear_Footsteps
+        data: event:/SFX/Enemies/ZomBunny/sfx_enm_zombunny_fs
         objectReferenceParameter: {instanceID: 0}
         floatParameter: 0
         intParameter: 0
         messageOptions: 0
       - time: 0.9189189
         functionName: PlaySound
-        data: event:/Monsters/ZomBear/msr_ZomBear_Footsteps
+        data: event:/SFX/Enemies/ZomBunny/sfx_enm_zombunny_fs
         objectReferenceParameter: {instanceID: 0}
         floatParameter: 0
         intParameter: 0

@@ -157,6 +157,6 @@ MonoBehaviour:
   damage: 100
   shadowPrefab: {fileID: 3657701514088302451, guid: a80272af0db39394ca502a195473cae4,
     type: 3}
-  meteorFlyingSound: event:/Environment/env_Meteor_Flying_Loop
-  meteorHitSound: event:/Environment/env_Meteor_Hit
+  meteorFlyingSound: event:/SFX/Environment/Meteors/sfx_env_mtr_fall
+  meteorHitSound: event:/SFX/Environment/Meteors/sfx_env_mtr_hit
   heightParameterName: Meteor_Height

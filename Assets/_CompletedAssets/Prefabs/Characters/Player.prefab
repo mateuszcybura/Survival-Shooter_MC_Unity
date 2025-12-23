@@ -4994,7 +4994,7 @@ MonoBehaviour:
   cooldownRate: 10
   cooldownDelay: 1.5
   faceLight: {fileID: 10800002}
-  playerShotSound: event:/Player/Player_Wpn_Shot
+  playerShotSound: event:/SFX/Player/Riffle/sfx_plr_riffle_shot
   playerWeaponCooldownSound: event:/Player/Player_Wpn_Cooldown
   cooldownEmitter: {fileID: 2845399319495751012}
   hitMonsterSound: event:/Player/Player_Wpn_Hit_Monster
@@ -5177,6 +5177,7 @@ MonoBehaviour:
   flashColour: {r: 1, g: 0, b: 0, a: 0.09803922}
   soundPlayerHurt: event:/Player/Player_Hurt
   soundHealingCollect: event:/Player/Player_Hurt
+  soundPlayerHeartbeat: 
 --- !u!54 &5400000
 Rigidbody:
   m_ObjectHideFlags: 0

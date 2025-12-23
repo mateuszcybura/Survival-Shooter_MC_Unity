@@ -4674,8 +4674,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c26cfb6deea4c2f46bb1c47875d3a79a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  music: event:/Music/Music
-  ambience: event:/_Utilities/test_empty
+  music: event:/MUSIC/msc_main
+  ambience: event:/Ambience/amb_main
   pauseSnapshot: snapshot:/Pause
 --- !u!4 &1521720791
 Transform:
