@@ -8,159 +8,92 @@ namespace CompleteProject
 {
     public class PlayerMovement : MonoBehaviour
     {
-        PlayerHealth playerHealth;
-
-        public float speed = 6f;            // The speed that the player will move at.
-
+        public float speed = 6f;            
         public float speedUpValue = 8f;
         public float speedUpDuration = 10f;
 
         private Coroutine speedUpRoutine;
-
-        Vector3 movement;                   // The vector to store the direction of the player's movement.
-        Animator anim;                      // Reference to the animator component.
-        Rigidbody playerRigidbody;          // Reference to the player's rigidbody.
-#if !MOBILE_INPUT
-        int floorMask;                      // A layer mask so that a ray can be cast just at gameobjects on the floor layer.
-        float camRayLength = 100f;          // The length of the ray from the camera into the scene.
-#endif
+        private Vector3 movement;           
+        private Animator anim;              
+        private Rigidbody playerRigidbody;  
 
         [Header("FMOD Event")]
         [EventRef]
         public string soundSpeedUpCollect;
 
-
         void Awake ()
         {
-#if !MOBILE_INPUT
-            // Create a layer mask for the floor layer.
-            floorMask = LayerMask.GetMask ("Floor");
-#endif
-
-            // Set up references.
             anim = GetComponent <Animator> ();
             playerRigidbody = GetComponent <Rigidbody> ();
         }
 
-        // Method for playing the sound in animation
         void PlaySound(string path)
         {
             FMODUnity.RuntimeManager.PlayOneShot(path);
         }
 
-
         void FixedUpdate ()
         {
-            // Store the input axes.
             float h = CrossPlatformInputManager.GetAxisRaw("Horizontal");
             float v = CrossPlatformInputManager.GetAxisRaw("Vertical");
 
-            // Move the player around the scene.
+            // RUCH: Teraz przekazujemy sterowanie do poprawionej funkcji Move
             Move (h, v);
 
-            // Turn the player to face the mouse cursor.
-            Turning ();
-
-            // Animate the player.
+            // ANIMACJA
             Animating (h, v);
+            
+            // UWAGA: Metoda Turning() została usunięta/wyczyszczona poniżej, 
+            // ponieważ obrotem zajmuje się teraz skrypt "MyCamera" na kamerze.
         }
-
 
         void Move (float h, float v)
         {
-            // Set the movement vector based on the axis input.
-            movement.Set (h, 0f, v);
+            // KLUCZOWA ZMIANA:
+            // Obliczamy kierunek względem przodu i boków transformacji gracza
+            // Dzięki temu 'W' zawsze idzie tam, gdzie patrzy przód obiektu (Body)
+            movement = (transform.right * h) + (transform.forward * v);
             
-            // Normalise the movement vector and make it proportional to the speed per second.
-            movement = movement.normalized * speed * Time.deltaTime;
+            // Normalizujemy, żeby chodzenie "na ukos" nie było szybsze
+            movement = movement.normalized * speed * Time.fixedDeltaTime;
 
-            // Move the player to it's current position plus the movement.
+            // Poruszamy RigidBody do nowej pozycji
             playerRigidbody.MovePosition (transform.position + movement);
         }
 
-
-        void Turning ()
-        {
-#if !MOBILE_INPUT
-            // Create a ray from the mouse cursor on screen in the direction of the camera.
-            Ray camRay = Camera.main.ScreenPointToRay (Input.mousePosition);
-
-            // Create a RaycastHit variable to store information about what was hit by the ray.
-            RaycastHit floorHit;
-
-            // Perform the raycast and if it hits something on the floor layer...
-            if(Physics.Raycast (camRay, out floorHit, camRayLength, floorMask))
-            {
-                // Create a vector from the player to the point on the floor the raycast from the mouse hit.
-                Vector3 playerToMouse = floorHit.point - transform.position;
-
-                // Ensure the vector is entirely along the floor plane.
-                playerToMouse.y = 0f;
-
-                // Create a quaternion (rotation) based on looking down the vector from the player to the mouse.
-                Quaternion newRotatation = Quaternion.LookRotation (playerToMouse);
-
-                // Set the player's rotation to this new rotation.
-                playerRigidbody.MoveRotation (newRotatation);
-            }
-#else
-
-            Vector3 turnDir = new Vector3(CrossPlatformInputManager.GetAxisRaw("Mouse X") , 0f , CrossPlatformInputManager.GetAxisRaw("Mouse Y"));
-
-            if (turnDir != Vector3.zero)
-            {
-                // Create a vector from the player to the point on the floor the raycast from the mouse hit.
-                Vector3 playerToMouse = (transform.position + turnDir) - transform.position;
-
-                // Ensure the vector is entirely along the floor plane.
-                playerToMouse.y = 0f;
-
-                // Create a quaternion (rotation) based on looking down the vector from the player to the mouse.
-                Quaternion newRotatation = Quaternion.LookRotation(playerToMouse);
-
-                // Set the player's rotation to this new rotation.
-                playerRigidbody.MoveRotation(newRotatation);
-            }
-#endif
+        // Metoda Turning jest pusta, bo obrót lewo-prawo robi skrypt kamery 
+        // poprzez Body.Rotate(Vector3.up * MouseX)
+        void Turning () 
+        { 
+            // Stara logika celowania myszką po podłodze została usunięta,
+            // aby nie "blokować" obrotu kamery.
         }
-
 
         void Animating (float h, float v)
         {
-            // Create a boolean that is true if either of the input axes is non-zero.
             bool walking = h != 0f || v != 0f;
-
-            // Tell the animator whether or not the player is walking.
             anim.SetBool ("IsWalking", walking);
         }
 
-
-        // Method player berjalan lebih cepat
         public void SpeedUp()
         {
-            Invoke("ResetSpeed", 10);
             if (speedUpRoutine != null)
                 StopCoroutine(speedUpRoutine);
 
             speedUpRoutine = StartCoroutine(SpeedUpEffect(speedUpDuration));
-
-            //Play SpeedUp collect FMOD event
             RuntimeManager.PlayOneShotAttached(soundSpeedUpCollect, gameObject);
-            //Global parameter in FMOD for player health status
-            //FMODUnity.RuntimeManager.StudioSystem.setParameterByName("Player_Speed", 1);
 
             float newAnimSpeed = speedUpValue / speed;
             anim.speed = newAnimSpeed;
-
             anim.SetFloat("WalkingSpeed", newAnimSpeed);
+            
+            // Resetujemy prędkość po czasie
+            Invoke("ResetSpeed", speedUpDuration);
         }
 
-        // Mengembalikan ke speed semula
         public void ResetSpeed()
         {
-            //Global parameter in FMOD for player health status
-            //FMODUnity.RuntimeManager.StudioSystem.setParameterByName("Player_Speed", 0);
-
+            anim.speed = 1f;
             anim.SetFloat("WalkingSpeed", 1f);
         }
 
@@ -171,14 +104,12 @@ namespace CompleteProject
 
             while (timer < effectDuration)
             {
-                float normalizedValue = Mathf.Clamp01(1f - (timer / effectDuration)); // 1 to 0 over time
+                float normalizedValue = Mathf.Clamp01(1f - (timer / effectDuration));
                 RuntimeManager.StudioSystem.setParameterByName("Player_Speed", normalizedValue);
-
                 yield return new WaitForSeconds(updateInterval);
                 timer += updateInterval;
             }
 
-            // Ensure parameter is fully reset at the end
             RuntimeManager.StudioSystem.setParameterByName("Player_Speed", 0f);
             speedUpRoutine = null;
         }
